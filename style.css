@@ -291,10 +291,13 @@ main,
   text-align: right;
 }
 
-.product-grid {
+.products {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .product-card {
@@ -385,9 +388,7 @@ main,
   background: var(--green);
 }
 
-.loading-message,
-.error-message {
-  grid-column: 1 / -1;
+#message {
   margin: 0;
   padding: 35px 20px;
   color: var(--muted);
@@ -522,7 +523,7 @@ main,
     font-size: 24px;
   }
 
-  .product-grid {
+  .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
   }
