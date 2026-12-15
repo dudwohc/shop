@@ -1,5 +1,9 @@
+import { filterProducts } from "./search.js";
+
 const productsList = document.querySelector("#products");
 const message = document.querySelector("#message");
+const searchInput = document.querySelector("#search");
+const resetButton = document.querySelector("#reset");
 const cartCount = document.querySelector(".cart-count");
 const cartLink = document.querySelector(".cart-link");
 const priceFormatter = new Intl.NumberFormat("ko-KR");
@@ -86,22 +90,42 @@ async function loadProducts() {
       return;
     }
 
-    const validProducts = products.filter(
+    const originalProducts = products.filter(
       (product) => product !== null
         && typeof product === "object"
         && Number.isInteger(product.price)
         && product.price >= 0,
     );
-    if (validProducts.length === 0) {
-      message.textContent = "등록된 상품이 없습니다.";
-      message.className = "";
-      productsList.setAttribute("aria-busy", "false");
-      return;
-    }
 
-    productsList.replaceChildren(...validProducts.map(createProductCard));
-    message.textContent = "";
-    message.className = "";
+    const renderProducts = (items) => {
+      productsList.replaceChildren(...items.map(createProductCard));
+    };
+
+    const renderSearchResults = (text) => {
+      const results = filterProducts(originalProducts, text);
+      renderProducts(results);
+
+      if (results.length === 0) {
+        message.textContent = text.trim()
+          ? "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요."
+          : "등록된 상품이 없습니다.";
+      } else {
+        message.textContent = "";
+      }
+      message.className = "";
+    };
+
+    searchInput.addEventListener("input", () => {
+      renderSearchResults(searchInput.value);
+    });
+    resetButton.addEventListener("click", () => {
+      searchInput.value = "";
+      message.textContent = "";
+      message.className = "";
+      renderProducts(originalProducts);
+    });
+
+    renderSearchResults(searchInput.value);
     productsList.setAttribute("aria-busy", "false");
   } catch (error) {
     console.error("상품 데이터를 불러오는 중 오류가 발생했습니다.", error);
