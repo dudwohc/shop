@@ -1,9 +1,12 @@
 import { filterProducts } from "./search.js";
+import { addItem, removeItem, setQuantity } from "./cart.js";
 
 const productsList = document.querySelector("#products");
 const message = document.querySelector("#message");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
+const cartList = document.querySelector("#cart");
+const summary = document.querySelector("#summary");
 const cartCount = document.querySelector(".cart-count");
 const cartLink = document.querySelector(".cart-link");
 const priceFormatter = new Intl.NumberFormat("ko-KR");
@@ -14,7 +17,7 @@ const productPhotos = {
   P03: "./images/desk_scene.png",
 };
 
-function createProductCard(product) {
+function createProductCard(product, addToCart) {
   const card = document.createElement("li");
   card.className = "product-card";
 
@@ -56,13 +59,7 @@ function createProductCard(product) {
   addButton.textContent = `${product.name} 담기`;
   addButton.setAttribute("aria-label", `${product.name} 장바구니에 담기`);
   addButton.addEventListener("click", () => {
-    const newCount = Number(cartCount.textContent) + 1;
-    cartCount.textContent = String(newCount);
-    cartLink.setAttribute("aria-label", `장바구니, ${newCount}개`);
-    addButton.textContent = "담았어요 ✓";
-    window.setTimeout(() => {
-      addButton.textContent = `${product.name} 담기`;
-    }, 1400);
+    addToCart(product);
   });
 
   meta.append(category, id);
@@ -96,9 +93,74 @@ async function loadProducts() {
         && Number.isInteger(product.price)
         && product.price >= 0,
     );
+    const state = { cart: [] };
+
+    const renderCart = () => {
+      const cartRows = state.cart.map((item) => {
+        const product = originalProducts.find(({ id }) => id === item.productId);
+        if (!product) {
+          throw new Error(`장바구니 상품을 찾을 수 없습니다: ${item.productId}`);
+        }
+
+        const row = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = product.name;
+
+        const price = document.createElement("span");
+        price.textContent = `${priceFormatter.format(product.price)}원`;
+
+        const quantityLabel = document.createElement("label");
+        const quantityInput = document.createElement("input");
+        quantityInput.id = `cart-quantity-${product.id}`;
+        quantityInput.type = "number";
+        quantityInput.min = "1";
+        quantityInput.max = "99";
+        quantityInput.value = String(item.quantity);
+        quantityLabel.htmlFor = quantityInput.id;
+        quantityLabel.textContent = `${product.name} 수량`;
+        quantityInput.addEventListener("change", () => {
+          update(() => setQuantity(state.cart, item.productId, Number(quantityInput.value)));
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = `${product.name} 삭제`;
+        removeButton.addEventListener("click", () => {
+          update(() => removeItem(state.cart, item.productId));
+        });
+
+        row.append(name, price, quantityLabel, quantityInput, removeButton);
+        return row;
+      });
+
+      cartList.replaceChildren(...cartRows);
+      summary.textContent = state.cart.length === 0 ? "장바구니가 비어 있습니다." : "";
+      const quantityCount = state.cart.reduce((total, item) => total + item.quantity, 0);
+      cartCount.textContent = String(quantityCount);
+      cartLink.setAttribute("aria-label", `장바구니, ${quantityCount}개`);
+    };
+
+    const update = (change) => {
+      try {
+        state.cart = change();
+      } catch (error) {
+        if (!(error instanceof RangeError)) {
+          throw error;
+        }
+        renderCart();
+        message.textContent = `${error.message} (1~99 사이의 정수만 입력할 수 있습니다)`;
+        return;
+      }
+
+      message.textContent = "";
+      renderCart();
+    };
 
     const renderProducts = (items) => {
-      productsList.replaceChildren(...items.map(createProductCard));
+      productsList.replaceChildren(...items.map((product) => createProductCard(
+        product,
+        (selectedProduct) => update(() => addItem(state.cart, selectedProduct.id, 1)),
+      )));
     };
 
     const renderSearchResults = (text) => {
@@ -125,6 +187,7 @@ async function loadProducts() {
       renderProducts(originalProducts);
     });
 
+    renderCart();
     renderSearchResults(searchInput.value);
     productsList.setAttribute("aria-busy", "false");
   } catch (error) {
