@@ -1,5 +1,5 @@
 import { filterProducts } from "./search.js";
-import { addItem, removeItem, setQuantity } from "./cart.js";
+import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
 
 const productsList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -133,11 +133,17 @@ async function loadProducts() {
         return row;
       });
 
+      if (state.cart.length === 0) {
+        const emptyRow = document.createElement("li");
+        emptyRow.textContent = "장바구니가 비어 있습니다.";
+        cartRows.push(emptyRow);
+      }
       cartList.replaceChildren(...cartRows);
-      summary.textContent = state.cart.length === 0 ? "장바구니가 비어 있습니다." : "";
-      const quantityCount = state.cart.reduce((total, item) => total + item.quantity, 0);
-      cartCount.textContent = String(quantityCount);
-      cartLink.setAttribute("aria-label", `장바구니, ${quantityCount}개`);
+
+      const totals = summarize(state.cart, originalProducts);
+      summary.textContent = `소계 ${priceFormatter.format(totals.subtotal)}원 · 배송비 ${priceFormatter.format(totals.shipping)}원 · 합계 ${priceFormatter.format(totals.payable)}원`;
+      cartCount.textContent = String(state.cart.length);
+      cartLink.setAttribute("aria-label", `장바구니, ${state.cart.length}종`);
     };
 
     const update = (change) => {
