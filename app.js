@@ -4,6 +4,7 @@ import { loadCart, saveCart } from "./storage.js";
 
 const productsList = document.querySelector("#products");
 const message = document.querySelector("#message");
+const productsCount = document.querySelector("#count");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
 const cartList = document.querySelector("#cart");
@@ -170,6 +171,7 @@ async function loadProducts() {
         product,
         (selectedProduct) => update(() => addItem(state.cart, selectedProduct.id, 1)),
       )));
+      productsCount.textContent = `상품 ${items.length}개`;
     };
 
     const renderSearchResults = (text) => {
