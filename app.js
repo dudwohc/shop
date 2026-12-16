@@ -1,5 +1,6 @@
 import { filterProducts } from "./search.js";
 import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productsList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -93,7 +94,8 @@ async function loadProducts() {
         && Number.isInteger(product.price)
         && product.price >= 0,
     );
-    const state = { cart: [] };
+    const restoredCart = loadCart(localStorage, originalProducts);
+    const state = { cart: restoredCart.cart };
 
     const renderCart = () => {
       const cartRows = state.cart.map((item) => {
@@ -158,6 +160,7 @@ async function loadProducts() {
         return;
       }
 
+      saveCart(localStorage, state.cart);
       message.textContent = "";
       renderCart();
     };
@@ -195,6 +198,9 @@ async function loadProducts() {
 
     renderCart();
     renderSearchResults(searchInput.value);
+    if (restoredCart.warning) {
+      message.textContent = restoredCart.warning;
+    }
     productsList.setAttribute("aria-busy", "false");
   } catch (error) {
     console.error("상품 데이터를 불러오는 중 오류가 발생했습니다.", error);
