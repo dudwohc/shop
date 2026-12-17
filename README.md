@@ -69,9 +69,14 @@ npm.cmd test
 
 ## 배포
 
-요청된 배포 대상은 Azure Static Web Apps입니다. 하지만 현재 `.github/workflows`에는 Azure 배포 파일이 없습니다. 확인된 `ci.yml`은 GitHub Pages에 배포합니다.
+바람상점은 GitHub Pages를 이용해 배포합니다.
 
-Azure Static Web Apps 설정값은 저장소에서 확인할 수 없습니다.
+- 배포 플랫폼: GitHub Pages
+- GitHub 사용자 이름: dudwohc
+- GitHub 주소: https://github.com/dudwohc
+- 배포 방식: GitHub Actions 자동 배포
+- 배포 설정 파일: `.github/workflows/ci.yml`
+- 배포 조건: `main` 브랜치에 push하면 자동 배포
 
 | 설정 | 값 |
 |---|---|
