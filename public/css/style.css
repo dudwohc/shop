@@ -44,9 +44,9 @@ main,
 
 .site-header {
   height: 88px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
 
@@ -54,6 +54,7 @@ main,
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  justify-self: start;
 }
 
 .brand h1 {
@@ -72,7 +73,7 @@ main,
 .main-nav {
   display: flex;
   gap: 38px;
-  margin-left: 60px;
+  justify-self: center;
   color: #5e675f;
   font-size: 14px;
 }
@@ -80,6 +81,28 @@ main,
 .main-nav a,
 .cart-link {
   transition: color 160ms ease;
+}
+
+.main-nav a {
+  position: relative;
+}
+
+.main-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background: var(--green);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 160ms ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .main-nav a:hover,
@@ -91,7 +114,7 @@ main,
   display: flex;
   align-items: center;
   gap: 20px;
-  margin-left: auto;
+  justify-self: end;
   color: #5e675f;
   font-size: 13px;
 }
@@ -162,6 +185,86 @@ main,
   border-radius: 50%;
   background: #e7ece3;
   font-size: 11px;
+}
+
+.store-toast {
+  position: fixed;
+  z-index: 1000;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  align-items: start;
+  gap: 12px;
+  width: min(420px, calc(100% - 32px - env(safe-area-inset-right, 0px)));
+  padding: 16px;
+  border: 1px solid #dfe5dc;
+  border-left: 3px solid var(--green);
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 12px 30px rgba(38, 59, 50, 0.16);
+}
+
+.store-toast[hidden] {
+  display: none;
+}
+
+.store-toast-mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green);
+  background: #e7ece3;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.store-toast-copy {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.store-toast-title,
+.store-toast-description {
+  margin: 0;
+}
+
+.store-toast-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.store-toast-description {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.store-toast-close {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #788078;
+  background: transparent;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.store-toast-close:hover {
+  border-color: var(--line);
+  color: var(--ink);
 }
 
 .hero {
@@ -755,9 +858,16 @@ main,
   .site-header {
     height: auto;
     min-height: 72px;
-    flex-wrap: wrap;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand actions"
+      "nav nav";
     row-gap: 8px;
     padding-block: 10px;
+  }
+
+  .brand {
+    grid-area: brand;
   }
 
   .brand h1 {
@@ -765,17 +875,30 @@ main,
   }
 
   .main-nav {
-    order: 3;
-    flex: 0 0 100%;
+    grid-area: nav;
     justify-content: center;
     gap: 18px;
-    margin-left: 0;
     font-size: 12px;
   }
 
   .header-actions {
+    grid-area: actions;
     gap: 8px;
     font-size: 12px;
+  }
+
+  .store-toast {
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    gap: 9px;
+    width: calc(100% - 24px - env(safe-area-inset-right, 0px));
+    padding: 12px;
+  }
+
+  .store-toast-mark,
+  .store-toast-close {
+    width: 28px;
+    height: 28px;
   }
 
   .account-name {

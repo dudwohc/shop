@@ -21,9 +21,15 @@ const accountName = document.querySelector("#account-name");
 const logoutButton = document.querySelector("#logout-button");
 const cartCount = document.querySelector(".cart-count");
 const cartLink = document.querySelector(".cart-link");
+const storeToast = document.querySelector("#store-toast");
+const storeToastTitle = document.querySelector("#store-toast-title");
+const storeToastDescription = document.querySelector("#store-toast-description");
+const storeToastClose = document.querySelector("#store-toast-close");
 const priceFormatter = new Intl.NumberFormat("ko-KR");
+const PENDING_LOGIN_TOAST_KEY = "baram:pending-login-toast";
 
 let authenticationStatus = "unknown";
+let storeToastTimeoutId;
 
 function getAuthenticationStatus() {
   return authenticationStatus;
@@ -45,6 +51,36 @@ function renderLoggedInMenu(name) {
   accountName.title = accountName.textContent;
   logoutButton.disabled = false;
 }
+
+function hideStoreToast() {
+  window.clearTimeout(storeToastTimeoutId);
+  storeToastTimeoutId = undefined;
+  storeToast.hidden = true;
+}
+
+function showStoreToast(title, description) {
+  window.clearTimeout(storeToastTimeoutId);
+  storeToastTitle.textContent = title;
+  storeToastDescription.textContent = description;
+  storeToast.hidden = false;
+  storeToastTimeoutId = window.setTimeout(hideStoreToast, 4000);
+}
+
+function consumePendingLoginToast() {
+  try {
+    if (sessionStorage.getItem(PENDING_LOGIN_TOAST_KEY) !== "pending") {
+      return false;
+    }
+
+    sessionStorage.removeItem(PENDING_LOGIN_TOAST_KEY);
+    return true;
+  } catch (error) {
+    console.error("로그인 환영 알림 상태를 처리하지 못했습니다.", { name: error.name });
+    return false;
+  }
+}
+
+storeToastClose.addEventListener("click", hideStoreToast);
 
 async function checkSession() {
   const response = await fetch("/api/me", {
@@ -70,7 +106,14 @@ async function checkSession() {
 
 async function loadSession() {
   try {
-    await checkSession();
+    const user = await checkSession();
+    const shouldShowLoginToast = consumePendingLoginToast();
+    if (user && shouldShowLoginToast) {
+      showStoreToast(
+        `${user.name}님, 다시 만나 반가워요!`,
+        "오늘도 바람상점에서 작은 기쁨을 발견해 보세요.",
+      );
+    }
   } catch (error) {
     console.error("로그인 상태를 확인하지 못했습니다.", { name: error.name });
   }
@@ -297,6 +340,7 @@ async function loadProducts() {
         }
 
         renderLoggedOutMenu();
+        showStoreToast("로그아웃되었습니다.", "다음에 또 만나요!");
       } catch (error) {
         console.error("로그아웃 요청을 완료하지 못했습니다.", { name: error.name });
         message.textContent = "로그아웃에 실패했습니다. 다시 시도해 주세요.";

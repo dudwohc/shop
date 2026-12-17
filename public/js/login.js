@@ -5,7 +5,14 @@ const passwordToggle = document.querySelector("#toggle-password");
 const loginButton = form.querySelector('button[type="submit"]');
 const message = document.querySelector("#login-message");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PENDING_LOGIN_TOAST_KEY = "baram:pending-login-toast";
 let isSubmitting = false;
+
+try {
+  sessionStorage.removeItem(PENDING_LOGIN_TOAST_KEY);
+} catch (error) {
+  console.error("이전 로그인 알림 상태를 지우지 못했습니다.", { name: error.name });
+}
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -80,8 +87,24 @@ form.addEventListener("submit", async (event) => {
       return;
     }
 
+    if (!result || !result.user || typeof result.user.name !== "string") {
+      console.error("로그인 API 응답의 사용자 정보가 올바르지 않습니다.");
+      showMessage("서버 응답을 확인할 수 없습니다.", true);
+      return;
+    }
+
+    let welcomeToastQueued = true;
+    try {
+      sessionStorage.setItem(PENDING_LOGIN_TOAST_KEY, "pending");
+    } catch (error) {
+      welcomeToastQueued = false;
+      console.error("로그인 환영 알림 상태를 저장하지 못했습니다.", { name: error.name });
+    }
+
     loginSucceeded = true;
-    showMessage("로그인되었습니다. 이동합니다.");
+    showMessage(welcomeToastQueued
+      ? "로그인되었습니다. 이동합니다."
+      : "로그인되었습니다. 환영 알림을 저장하지 못했습니다. 이동합니다.");
     window.setTimeout(() => window.location.assign("./index.html"), 500);
   } catch (error) {
     console.error("로그인 API 연결 오류.", { name: error.name });
