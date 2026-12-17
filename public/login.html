@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f1">
+    <title>로그인 | 바람상점</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/login.css">
+    <script type="module" src="./js/login.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="바람상점 홈">
+        <h1>바람상점</h1>
+        <span class="brand-mark" aria-hidden="true">✳</span>
+      </a>
+      <a class="cart-link" href="./index.html">홈으로</a>
+    </header>
+
+    <main class="login-main">
+      <section class="login-panel" aria-labelledby="login-title">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2 id="login-title">다시 만나 반가워요.</h2>
+        <p class="login-description">계속하려면 이메일과 비밀번호를 입력해 주세요.</p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="login-field">
+            <label for="email">이메일</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="hello@example.com"
+              required
+            >
+          </div>
+
+          <div class="login-field">
+            <label for="password">비밀번호</label>
+            <div class="password-input-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="비밀번호를 입력해 주세요"
+                required
+              >
+              <button
+                id="toggle-password"
+                class="password-toggle"
+                type="button"
+                aria-label="비밀번호 보기"
+                aria-pressed="false"
+              >보기</button>
+            </div>
+          </div>
+
+          <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+
+          <button class="button button-dark login-button" type="submit">로그인</button>
+        </form>
+
+        <div class="login-links">
+          <a href="./signup.html" class="login-secondary-link">회원가입</a>
+          <a
+            href="#forgot-password"
+            class="login-secondary-link"
+            data-unavailable-message="비밀번호 찾기 기능은 아직 제공되지 않습니다."
+          >비밀번호 찾기</a>
+        </div>
+
+        <a class="login-home-link" href="./index.html">홈으로 돌아가기</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="./index.html">바람상점 <span aria-hidden="true">✳</span></a>
+      <p>일상에 작은 바람을 더하는 곳</p>
+      <span>© 2026 BARAM STORE</span>
+    </footer>
+  </body>
+</html>

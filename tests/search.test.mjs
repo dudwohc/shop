@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { filterProducts } from "../search.js";
+import { filterProducts } from "../public/js/search.js";
 
 const products = [
   { id: "P01", name: "머그컵", price: 12000 },

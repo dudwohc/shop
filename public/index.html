@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f1">
+    <title>바람상점 | 일상에 작은 바람</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="바람상점 홈">
+        <h1>바람상점</h1>
+        <span class="brand-mark" aria-hidden="true">✳</span>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#products">상품</a>
+        <a href="#story">우리 이야기</a>
+      </nav>
+      <div class="header-actions">
+        <a id="login-link" href="./login.html">로그인</a>
+        <div id="account-session" class="account-session" hidden>
+          <span id="account-name" class="account-name" aria-live="polite"></span>
+          <button id="logout-button" class="logout-button" type="button">로그아웃</button>
+        </div>
+        <a class="cart-link" href="#products" aria-label="장바구니, 0개">
+          <span class="cart-icon" aria-hidden="true">♡</span>
+          <span class="cart-label">장바구니</span>
+          <span class="cart-count" aria-live="polite">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="story" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> EVERYDAY, A LITTLE BREEZE</p>
+          <h2 id="hero-title">평범한 하루에<br><span>작은 설렘을.</span></h2>
+          <p class="hero-description">손이 자주 가고, 볼 때마다 기분 좋아지는 물건.<br>바람상점이 고른 작은 기쁨을 만나 보세요.</p>
+          <a class="button button-dark hero-cta" href="#products">작은 기쁨 둘러보기 <span aria-hidden="true">↗</span></a>
+          <p class="hero-note">오늘도 가볍고 다정하게</p>
+        </div>
+        <div class="hero-art">
+          <svg
+            class="hero-illustration"
+            viewBox="0 0 640 580"
+            role="img"
+            aria-labelledby="hero-illustration-title hero-illustration-description"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="hero-illustration-title">바람상점의 머그컵과 노트</title>
+            <desc id="hero-illustration-description">세이지 그린 아치와 살구색 태양, 부드러운 바람 사이에 머그컵과 올리브색 노트가 놓여 있습니다.</desc>
+            <path d="M54 548V282C54 139 172 34 320 34s266 105 266 248v266H54Z" fill="#e7ece3"/>
+            <path d="M83 548V286c0-126 103-221 237-221s237 95 237 221v262" fill="none" stroke="#fffefa" stroke-opacity=".62" stroke-width="2"/>
+            <circle cx="488" cy="139" r="52" fill="#eab582"/>
+            <path d="M95 211c80-45 153-44 226-5s142 37 222-9" fill="none" stroke="#496d59" stroke-opacity=".42" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M119 246c65-33 122-31 185 0s126 29 194-3" fill="none" stroke="#496d59" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="128" y="126" fill="#496d59" font-family="Georgia, serif" font-size="24" font-style="italic">a softer</text>
+            <text x="128" y="153" fill="#496d59" font-family="Georgia, serif" font-size="24" font-style="italic">everyday</text>
+            <path d="M353 365c0-24 19-43 43-43h2c24 0 43 19 43 43v49c0 25-20 45-45 45h-1c-24 0-42-19-42-43" fill="none" stroke="#79835f" stroke-width="17"/>
+            <ellipse cx="273" cy="481" rx="116" ry="19" fill="#263b32" fill-opacity=".12"/>
+            <ellipse cx="443" cy="482" rx="82" ry="16" fill="#263b32" fill-opacity=".1"/>
+            <g transform="rotate(7 444 378)">
+              <rect x="372" y="286" width="145" height="185" rx="8" fill="#78845b"/>
+              <rect x="383" y="296" width="124" height="165" rx="4" fill="#89936a"/>
+              <path d="M394 314v130" stroke="#68754d" stroke-width="3"/>
+              <path d="M414 341h73M414 355h65M414 369h71" stroke="#e9eadc" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+              <path d="m457 399 5 10 11 2-8 7 2 11-10-5-9 5 2-11-8-7 11-2z" fill="#eab582"/>
+              <path d="M501 297v164" stroke="#68754d" stroke-opacity=".55" stroke-width="2"/>
+            </g>
+            <g>
+              <path d="M184 315h174v130c0 25-20 45-45 45h-84c-25 0-45-20-45-45V315Z" fill="#fffefa"/>
+              <ellipse cx="271" cy="315" rx="87" ry="22" fill="#f1eee5"/>
+              <ellipse cx="271" cy="316" rx="68" ry="13" fill="#8a907c"/>
+              <path d="M357 345h21c27 0 44 17 44 39s-17 39-44 39h-22" fill="none" stroke="#fffefa" stroke-width="18"/>
+              <path d="M201 348v93c0 16 13 29 29 29h82c16 0 29-13 29-29v-93" fill="none" stroke="#e5e3d9" stroke-width="2"/>
+              <path d="M254 381c10-8 23-8 34 0" fill="none" stroke="#d58e64" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path d="m164 277 5 10 11 2-8 7 2 11-10-5-9 5 2-11-8-7 11-2z" fill="#d58e64"/>
+            <text x="118" y="525" fill="#65796a" font-family="Arial, sans-serif" font-size="11" letter-spacing="2">A LITTLE BREEZE, EVERY DAY</text>
+            <circle cx="515" cy="526" r="4" fill="#d58e64"/>
+            <circle cx="529" cy="526" r="4" fill="#496d59" fill-opacity=".6"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="products-section" aria-labelledby="products-title">
+        <div class="section-heading">
+          <div class="section-heading-copy">
+            <p class="eyebrow">THE LITTLE THINGS</p>
+            <h2 id="products-title">오늘의 작은 기쁨</h2>
+            <p class="section-note">매일 곁에 두고 싶은<br>바람상점의 추천 상품</p>
+          </div>
+          <form id="product-search-form" class="product-search" role="search" aria-label="상품 검색">
+            <div class="search-control">
+              <input
+                id="search"
+                type="search"
+                autocomplete="off"
+                placeholder="상품명을 검색해 보세요"
+                aria-label="상품명 검색"
+              >
+              <button id="search-submit" class="search-submit" type="submit">검색</button>
+            </div>
+            <button id="reset" class="search-reset" type="button">초기화</button>
+          </form>
+        </div>
+        <p id="message" class="loading-message" role="status">상품을 불러오고 있어요...</p>
+        <p id="count"></p>
+        <ul id="products" class="products" aria-live="polite" aria-busy="true"></ul>
+        <section class="cart-panel" aria-labelledby="cart-title">
+          <h2 id="cart-title">장바구니</h2>
+          <p id="cart-empty" class="cart-empty">아직 담긴 상품이 없어요.<br>마음에 드는 작은 기쁨을 담아보세요.</p>
+          <ul id="cart" class="cart-items" aria-live="polite" hidden></ul>
+          <div id="cart-checkout" class="cart-checkout" hidden>
+            <div id="summary" class="cart-summary" aria-label="금액 요약">
+              <p class="cart-summary-row"><span>소계</span><strong id="cart-subtotal"></strong></p>
+              <p class="cart-summary-row"><span>배송비</span><strong id="cart-shipping"></strong></p>
+              <p class="cart-summary-row cart-summary-total"><span>합계</span><strong id="cart-total"></strong></p>
+            </div>
+            <button
+              id="purchase-button"
+              class="button button-dark purchase-button"
+              type="button"
+              aria-describedby="summary"
+              disabled
+            >구매하기</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="closing-note" aria-label="바람상점의 마음">
+        <span class="closing-mark" aria-hidden="true">✳</span>
+        <p>좋아하는 물건 하나로<br><span>오늘이 조금 더 산뜻해지기를.</span></p>
+        <span class="closing-small">WITH LOVE, BARAM STORE</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#">바람상점 <span aria-hidden="true">✳</span></a>
+      <p>일상에 작은 바람을 더하는 곳</p>
+      <span>© 2026 BARAM STORE</span>
+    </footer>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 // tests/cart.test.mjs : 장바구니와 가격 계산 테스트  
 import test from 'node:test';  
 import assert from 'node:assert/strict';  
-import { addItem, setQuantity, removeItem, total, summarize, shippingFee } from '../cart.js';
+import { addItem, setQuantity, removeItem, total, summarize, shippingFee } from '../public/js/cart.js';
 
 test('같은 상품을 다시 담으면 수량이 더해짐', () => {  
   let cart = addItem([], 'P01', 1);  

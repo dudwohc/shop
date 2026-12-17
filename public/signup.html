@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f1">
+    <title>회원가입 | 바람상점</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/signup.css">
+    <script type="module" src="./js/signup.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="바람상점 홈">
+        <h1>바람상점</h1>
+        <span class="brand-mark" aria-hidden="true">✳</span>
+      </a>
+      <a class="cart-link" href="./index.html">홈으로</a>
+    </header>
+
+    <main class="signup-main">
+      <section class="signup-panel" aria-labelledby="signup-title">
+        <p class="eyebrow">JOIN BARAM STORE</p>
+        <h2 id="signup-title">바람상점 회원가입</h2>
+        <p class="signup-description">로컬 개발용 회원가입 정보는 SQLite 데이터베이스에 저장됩니다. 테스트용 가상 계정만 사용하세요.</p>
+
+        <form id="signup-form" class="signup-form" novalidate>
+          <div class="signup-field">
+            <label for="name">이름 <span class="required-mark">필수</span></label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="120"
+              aria-describedby="name-error"
+              required
+            >
+            <p id="name-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="signup-field">
+            <label for="email">이메일 <span class="required-mark">필수</span></label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              aria-describedby="email-error"
+              required
+            >
+            <p id="email-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="signup-field">
+            <label for="password">비밀번호 <span class="required-mark">필수</span></label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              aria-describedby="password-error"
+              required
+            >
+            <p id="password-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="signup-field">
+            <label for="password-confirm">비밀번호 확인 <span class="required-mark">필수</span></label>
+            <input
+              id="password-confirm"
+              name="password-confirm"
+              type="password"
+              autocomplete="new-password"
+              aria-describedby="password-confirm-error"
+              required
+            >
+            <p id="password-confirm-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="agreement-fieldset">
+            <legend>이용약관 동의 <span class="required-mark">필수</span></legend>
+            <label class="agreement-row" for="terms">
+              <input
+                id="terms"
+                name="terms"
+                type="checkbox"
+                aria-describedby="terms-error"
+                required
+              >
+              <span>이용약관에 동의합니다.</span>
+            </label>
+            <p id="terms-error" class="field-error" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="agreement-fieldset">
+            <legend>개인정보 수집·이용 동의 <span class="required-mark">필수</span></legend>
+            <label class="agreement-row" for="privacy">
+              <input
+                id="privacy"
+                name="privacy"
+                type="checkbox"
+                aria-describedby="privacy-error"
+                required
+              >
+              <span>개인정보 수집·이용에 동의합니다.</span>
+            </label>
+            <p id="privacy-error" class="field-error" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="agreement-fieldset">
+            <legend>마케팅 수신 동의 <span class="optional-mark">선택</span></legend>
+            <label class="agreement-row" for="marketing">
+              <input id="marketing" name="marketing" type="checkbox">
+              <span>마케팅 정보 수신에 동의합니다.</span>
+            </label>
+          </fieldset>
+
+          <button
+            id="signup-button"
+            class="button button-dark signup-button"
+            type="button"
+          >회원가입</button>
+          <p id="signup-message" class="signup-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="signup-login-link">
+          이미 계정이 있으신가요?
+          <a href="./login.html">로그인하기</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="./index.html">바람상점 <span aria-hidden="true">✳</span></a>
+      <p>일상에 작은 바람을 더하는 곳</p>
+      <span>© 2026 BARAM STORE</span>
+    </footer>
+  </body>
+</html>
