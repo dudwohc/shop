@@ -1,5 +1,5 @@
 import { filterProducts } from "./search.js";
-import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
+import { addItem, removeItem, summarize } from "./cart.js";
 import { loadCart, saveCart } from "./storage.js";
 
 const productsList = document.querySelector("#products");
@@ -122,7 +122,11 @@ async function loadProducts() {
         quantityLabel.htmlFor = quantityInput.id;
         quantityLabel.textContent = `${product.name} 수량`;
         quantityInput.addEventListener("change", () => {
-          update(() => setQuantity(state.cart, item.productId, Number(quantityInput.value)));
+          update(() => state.cart.map((cartItem) => (
+            cartItem.productId === item.productId
+              ? { ...cartItem, quantity: parseInt(quantityInput.value, 10) }
+              : cartItem
+          )));
         });
 
         const removeButton = document.createElement("button");
