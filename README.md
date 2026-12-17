@@ -73,7 +73,7 @@ npm.cmd test
 
 - 배포 플랫폼: GitHub Pages
 - GitHub 사용자 이름: dudwohc
-- GitHub 주소: https://github.com/dudwohc
+- GitHub 주소: https://github.com/dudwohc/shop
 - 배포 방식: GitHub Actions 자동 배포
 - 배포 설정 파일: `.github/workflows/ci.yml`
 - 배포 조건: `main` 브랜치에 push하면 자동 배포
